@@ -1,0 +1,6 @@
+{
+  "adGapSec": 100,
+  "adEveryEarly": 3,
+  "adEveryLate": 2,
+  "statsSlim": false
+}
