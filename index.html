@@ -33,15 +33,17 @@ a:hover { color:#ffd35e; }
 .h8c:hover { transform:translateY(-4px) !important; border-color:rgba(240,120,170,0.5) !important; box-shadow:0 18px 40px -20px rgba(240,120,170,0.4) !important; }
 .h8:hover { color:#f6c445 !important; }
 .h9:hover { color:#f6c445 !important; }
-/* A card with a page of its own stretches the title link over the card; store links sit above it. */
+/* The title link stretches over the whole card; store links sit above it.
+   Poca Craft and Three Realms open their one-link pages (visitor's language; phones go straight to the store). */
 .card { position:relative; border-radius:18px; padding:28px 26px 24px; display:flex; flex-direction:column; gap:14px; transition:transform .22s, border-color .22s, box-shadow .22s; }
-.card h3 a { color:inherit; }
-.card h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
+.card h3 a, .game h3 a { color:inherit; }
+.card h3 a::after, .game h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
 .card .icon { width:56px; height:56px; display:block; border-radius:13px; }
 .stores { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.07); }
 .store { padding:9px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); color:#eef0f6; font-size:0.84rem; font-weight:500; transition:background .15s, border-color .15s, color .15s; }
 .store:hover { background:#f6c445; border-color:#f6c445; color:#17120a; }
-.game { position:relative; overflow:hidden; border:1px solid rgba(246,196,69,0.24); border-radius:18px; background:#0d0a08; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); }
+.game { position:relative; overflow:hidden; border:1px solid rgba(246,196,69,0.24); border-radius:18px; background:#0d0a08; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); transition:transform .22s, border-color .22s, box-shadow .22s; }
+.game:hover { transform:translateY(-4px); border-color:rgba(246,196,69,0.5); box-shadow:0 18px 40px -20px rgba(246,196,69,0.4); }
 .game .art { width:100%; height:100%; min-height:260px; max-height:420px; object-fit:cover; object-position:50% 42%; display:block; }
 .game .text { padding:36px 34px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
 @media (max-width: 700px) {
@@ -99,7 +101,7 @@ a:hover { color:#ffd35e; }
       <div class="game">
         <img class="art" src="img/3k/hero.webp" alt="Three commanders under the banners of China, Korea and Japan" width="860" height="877" loading="lazy">
         <div class="text">
-          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1.25rem; font-weight:400; line-height:1.45; margin:0;">Three Realms: Heroes Collide</h3>
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1.25rem; font-weight:400; line-height:1.45; margin:0;"><a href="/3k/?s=syddstudio">Three Realms: Heroes Collide <span style="color:#f6c445; font-size:0.95rem;">→</span></a></h3>
           <p style="color:#b9b09f; margin:0;">What if the samurai of Sengoku Japan met the warlords of the Three Kingdoms? Turn-based grand strategy with 18 factions, 76 cities and 244 officers, all on one map.</p>
           <div class="stores">
             <a class="store" href="https://apps.apple.com/app/id6816171615?ct=syddstudio" rel="noopener" aria-label="Three Realms on the App Store">App Store</a>
@@ -122,7 +124,7 @@ a:hover { color:#ffd35e; }
 
         <div class="card h8c" style="border:1px solid rgba(240,120,170,0.26); background:linear-gradient(180deg,#221a30,#131527);">
           <img class="icon" src="img/apps/pocacraft.png?v=2" alt="">
-          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;">Poca Craft</h3>
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;"><a href="/poca/?s=syddstudio">Poca Craft <span style="color:#f58bb5; font-size:0.85rem;">→</span></a></h3>
           <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">Decorate your Kpop photocards in 3D. Pipe cream, knit your toploader a sweater, add charms, then slip it into your binder.</p>
           <div class="stores">
             <a class="store" href="https://apps.apple.com/app/id6817077446?ct=syddstudio" rel="noopener" aria-label="Poca Craft on the App Store">App Store</a>
