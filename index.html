@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SYDD Studio — Small, focused apps and games</title>
-<meta name="description" content="SYDD Studio is an indie studio building small, focused utilities for macOS and Android, and games for the web and mobile.">
+<meta name="description" content="SYDD Studio is an indie studio making small, focused apps for iPhone, Android and Mac, and mobile games like Three Realms: Heroes Collide.">
 <meta property="og:title" content="SYDD Studio">
 <meta property="og:description" content="Small, focused apps and games.">
 <meta property="og:url" content="https://syddstudio.com/">
@@ -22,7 +22,6 @@ a { color:#f6c445; text-decoration:none; }
 a:hover { color:#ffd35e; }
 @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-14px); } }
 @keyframes twinkle { 0%,100% { opacity:.42; } 50% { opacity:.68; } }
-@keyframes blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { *{ animation:none !important; } html{ scroll-behavior:auto; } }
 .h1:hover { color:#eef0f6 !important; }
 .h2:hover { color:#eef0f6 !important; }
@@ -31,8 +30,20 @@ a:hover { color:#ffd35e; }
 .h5:hover { transform:translateY(-4px) !important; border-color:rgba(143,214,165,0.32) !important; box-shadow:0 18px 40px -20px rgba(143,214,165,0.35) !important; }
 .h6:hover { transform:translateY(-4px) !important; border-color:rgba(139,127,240,0.35) !important; box-shadow:0 18px 40px -20px rgba(139,127,240,0.4) !important; }
 .h7:hover { transform:translateY(-4px) !important; border-color:rgba(246,196,69,0.5) !important; box-shadow:0 18px 40px -20px rgba(246,196,69,0.4) !important; color:inherit !important; }
+.h8c:hover { transform:translateY(-4px) !important; border-color:rgba(240,120,170,0.5) !important; box-shadow:0 18px 40px -20px rgba(240,120,170,0.4) !important; }
 .h8:hover { color:#f6c445 !important; }
 .h9:hover { color:#f6c445 !important; }
+/* A card with a page of its own stretches the title link over the card; store links sit above it. */
+.card { position:relative; border-radius:18px; padding:28px 26px 24px; display:flex; flex-direction:column; gap:14px; transition:transform .22s, border-color .22s, box-shadow .22s; }
+.card h3 a { color:inherit; }
+.card h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
+.card .icon { width:56px; height:56px; display:block; border-radius:13px; }
+.stores { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.07); }
+.store { padding:9px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); color:#eef0f6; font-size:0.84rem; font-weight:500; transition:background .15s, border-color .15s, color .15s; }
+.store:hover { background:#f6c445; border-color:#f6c445; color:#17120a; }
+.game { position:relative; overflow:hidden; border:1px solid rgba(246,196,69,0.24); border-radius:18px; background:#0d0a08; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); }
+.game .art { width:100%; height:100%; min-height:260px; max-height:420px; object-fit:cover; object-position:50% 42%; display:block; }
+.game .text { padding:36px 34px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
 @media (max-width: 700px) {
   h1 { text-align: left; }
   nav { gap: 12px !important; }
@@ -97,47 +108,48 @@ a:hover { color:#ffd35e; }
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px; flex-wrap:wrap;">
         <div>
           <div style="font-family:'Galmuri11','Geist',sans-serif; font-size:0.68rem; letter-spacing:0.14em; color:#f6c445; text-transform:uppercase; margin-bottom:14px;">Apps</div>
-          <h2 style="font-family:'Galmuri11','Geist',sans-serif; font-size:clamp(1.3rem,2.6vw,1.85rem); font-weight:400; line-height:1.4; margin:0;">Built for <span style="color:#f6c445;">focus</span>.</h2>
+          <h2 style="font-family:'Galmuri11','Geist',sans-serif; font-size:clamp(1.3rem,2.6vw,1.85rem); font-weight:400; line-height:1.4; margin:0;">Built for <span style="color:#f6c445;">focus</span> and <span style="color:#f6c445;">fandom</span>.</h2>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:20px;">
 
-        <a href="/apps/block-shorts-reels/" style="position:relative; border:1px solid rgba(143,214,165,0.22); border-radius:18px; background:linear-gradient(180deg,#121b30,#0e1526); padding:28px 26px 26px; display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform .22s, border-color .22s, box-shadow .22s;" class="h5">
-          <div aria-hidden="true" style="width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:rgba(143,214,165,0.08); border:1px solid rgba(143,214,165,0.16);">
-            <img src="img/apps/block-shorts-reels.png" alt="" style="width:34px; height:34px; border-radius:8px; display:block;">
+        <div class="card h8c" style="border:1px solid rgba(240,120,170,0.26); background:linear-gradient(180deg,#221a30,#131527);">
+          <img class="icon" src="img/apps/pocacraft.png?v=2" alt="">
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;">Poca Craft</h3>
+          <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">Decorate your Kpop photocards in 3D. Pipe cream, knit your toploader a sweater, add charms, then slip it into your binder.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6817077446?ct=syddstudio" rel="noopener" aria-label="Poca Craft on the App Store">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.syddstudio.casual.pocacraft&amp;referrer=utm_source%3Dsyddstudio" rel="noopener" aria-label="Poca Craft on Google Play">Google Play</a>
           </div>
-          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0; display:flex; align-items:center; gap:8px;">Block Shorts &amp; Reels <span style="color:#8fd6a5; font-size:0.85rem;">→</span></h3>
-          <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">Blocks short-form video feeds — YouTube Shorts, Instagram Reels, TikTok and more — the moment they appear, so you get your time back.</p>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(255,255,255,0.07);">
-            <span style="font-size:0.72rem; padding:4px 10px; border-radius:6px; background:rgba(143,214,165,0.12); color:#8fd6a5; font-weight:500; margin-top:12px;">Android</span>
-            <span style="font-size:0.72rem; color:#8fd6a5; margin-top:12px;">On Google Play</span>
-          </div>
-        </a>
+        </div>
 
-        <a href="/apps/dockcut/" style="position:relative; border:1px solid rgba(255,255,255,0.09); border-radius:18px; background:linear-gradient(180deg,#121b30,#0e1526); padding:28px 26px 26px; display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform .22s, border-color .22s, box-shadow .22s;" class="h6">
-          <div aria-hidden="true" style="width:52px; height:52px; display:grid; place-items:center;">
-            <img src="img/apps/dockcut.png" alt="" style="width:100%; height:100%; display:block;">
+        <div class="card h5" style="border:1px solid rgba(143,214,165,0.22); background:linear-gradient(180deg,#121b30,#0e1526);">
+          <img class="icon" src="img/apps/block-shorts-reels.png" alt="">
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;"><a href="/apps/block-shorts-reels/">Block Shorts &amp; Reels <span style="color:#8fd6a5; font-size:0.85rem;">→</span></a></h3>
+          <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">Blocks short-form video feeds like YouTube Shorts, Instagram Reels and TikTok the moment they appear, so you get your time back.</p>
+          <div class="stores">
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.syddstudio.blockshorts&amp;referrer=utm_source%3Dsyddstudio" rel="noopener" aria-label="Block Shorts &amp; Reels on Google Play">Google Play</a>
           </div>
-          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0; display:flex; align-items:center; gap:8px;">Dockcut <span style="color:#a99fff; font-size:0.85rem;">→</span></h3>
+        </div>
+
+        <div class="card h6" style="border:1px solid rgba(255,255,255,0.09); background:linear-gradient(180deg,#121b30,#0e1526);">
+          <img class="icon" src="img/apps/dockcut.png?v=2" alt="">
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;"><a href="/apps/dockcut/">Dockcut <span style="color:#a99fff; font-size:0.85rem;">→</span></a></h3>
           <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">Launch any app in your Dock with a keyboard shortcut. Rearrange your Dock and the shortcuts follow.</p>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(255,255,255,0.07);">
-            <span style="font-size:0.72rem; padding:4px 10px; border-radius:6px; background:rgba(139,127,240,0.14); color:#a99fff; font-weight:500; margin-top:12px;">macOS</span>
-            <span style="font-size:0.72rem; color:#5d6478; margin-top:12px;">Mac App Store · coming soon</span>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6816047614?ct=syddstudio" rel="noopener" aria-label="Dockcut on the Mac App Store">Mac App Store</a>
           </div>
-        </a>
+        </div>
 
-        <a href="/apps/sticky-for-google-tasks/" style="position:relative; border:1px solid rgba(246,196,69,0.22); border-radius:18px; background:linear-gradient(180deg,#161d32,#0f1729); padding:28px 26px 26px; display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform .22s, border-color .22s, box-shadow .22s;" class="h7">
-          <div aria-hidden="true" style="width:52px; height:52px; display:grid; place-items:center;">
-            <img src="img/apps/sticky.png" alt="" style="width:100%; height:100%; display:block;">
-          </div>
-          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0; display:flex; align-items:center; gap:8px;">Sticky for Google Tasks <span style="color:#f6c445; font-size:0.85rem;">→</span></h3>
+        <div class="card h7" style="border:1px solid rgba(246,196,69,0.22); background:linear-gradient(180deg,#161d32,#0f1729);">
+          <img class="icon" src="img/apps/sticky.png?v=2" alt="">
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1rem; font-weight:400; margin:6px 0 0;"><a href="/apps/sticky-for-google-tasks/">Sticky for Google Tasks <span style="color:#f6c445; font-size:0.85rem;">→</span></a></h3>
           <p style="color:#9aa2b8; font-size:0.92rem; flex:1; margin:0;">A floating sticky note for your Google Tasks. Your to-do list, always one glance away on your Mac desktop.</p>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(255,255,255,0.07);">
-            <span style="font-size:0.72rem; padding:4px 10px; border-radius:6px; background:rgba(139,127,240,0.14); color:#a99fff; font-weight:500; margin-top:12px;">macOS</span>
-            <span style="font-size:0.72rem; color:#5d6478; margin-top:12px;">Mac App Store · coming soon</span>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6816047411?ct=syddstudio" rel="noopener" aria-label="Sticky for Google Tasks on the Mac App Store">Mac App Store</a>
           </div>
-        </a>
+        </div>
 
       </div>
     </section>
@@ -147,15 +159,18 @@ a:hover { color:#ffd35e; }
         <div style="font-family:'Galmuri11','Geist',sans-serif; font-size:0.68rem; letter-spacing:0.14em; color:#f6c445; text-transform:uppercase; margin-bottom:14px;">Games</div>
         <h2 style="font-family:'Galmuri11','Geist',sans-serif; font-size:clamp(1.3rem,2.6vw,1.85rem); font-weight:400; line-height:1.4; margin:0;">Built for <span style="color:#f6c445;">fun</span>.</h2>
       </div>
-      <div style="position:relative; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:44px 40px; overflow:hidden; background:linear-gradient(120deg,#1c1638 0%,#131b2f 55%,#0d1322 100%);">
-        <div aria-hidden="true" style="position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:999px; background:radial-gradient(circle, rgba(232,84,73,0.16), transparent 70%); filter:blur(20px);"></div>
-        <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;">
-          <div>
-            <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1.05rem; font-weight:400; margin:0 0 10px; display:flex; align-items:center; gap:10px;"><span style="color:#e85449;">♥</span> In the workshop<span style="display:inline-block; width:8px; height:1.05rem; background:#e85449; animation:blink 1.1s step-end infinite;"></span></h3>
-            <p style="color:#9aa2b8; max-width:48ch; margin:0;">Turn-based strategy, tower builders, and other small games are on the way. First titles are in playtesting now.</p>
+      <div class="game">
+        <img class="art" src="img/3k/hero.webp" alt="Three commanders under the banners of China, Korea and Japan" width="860" height="877" loading="lazy">
+        <div class="text">
+          <h3 style="font-family:'Galmuri11','Geist',sans-serif; font-size:1.25rem; font-weight:400; line-height:1.45; margin:0;">Three Realms: Heroes Collide</h3>
+          <p style="color:#b9b09f; margin:0;">What if the samurai of Sengoku Japan met the warlords of the Three Kingdoms? Turn-based grand strategy with 18 factions, 76 cities and 244 officers, all on one map.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6816171615?ct=syddstudio" rel="noopener" aria-label="Three Realms on the App Store">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.syddstudio.threerealms&amp;referrer=utm_source%3Dsyddstudio" rel="noopener" aria-label="Three Realms on Google Play">Google Play</a>
           </div>
         </div>
       </div>
+      <p style="color:#9aa2b8; font-size:0.95rem; margin:24px 0 0;"><span style="color:#e85449;">♥</span> More games are in the workshop.</p>
     </section>
 
     <footer id="contact" style="margin-top:80px; border-top:1px solid rgba(255,255,255,0.08); padding:44px 0 60px; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap;">

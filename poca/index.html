@@ -7,33 +7,40 @@
 <meta name="robots" content="noindex">
 <script>
 // One-link fallback for Poca Craft (onelink.to/ezmvvz "fallback" + profile links).
-// Android -> Play, iPhone/iPad -> App Store (once live), everything else stays on this page.
-// ?s=<source>&c=<campaign> go into the Play install referrer (PostHog install_source/campaign) and App Store ct.
+// Android -> Play, iPhone/iPad -> App Store, everything else stays on this page.
+// ?s=<source>&c=<campaign> go into the Play install referrer (PostHog install_source/campaign) and App Store ct (the QR below sends s=qr).
 // ?l=<lang> forces a language. No cookies, no trackers.
 var PLAY = "https://play.google.com/store/apps/details?id=com.syddstudio.casual.pocacraft";
-// Set ahead of App Store approval (2026-10-10, user call): the one-link only goes public once iOS is live anyway.
-//   Empty this again to hide the App Store button and show "coming soon" instead.
 var APPSTORE_ID = "id6817077446";
-// Languages = the app's and the store listings' (ko·en·pt·ja — pt·ja since 1.0.3, 2026-10-25). Add one here only when the app ships it —
-// otherwise a visitor reads their language here and lands on an English store page and app.
-// Fan vocabulary: ko 최애·탑꾸 / en·pt bias·toploader / ja 推し·トレカ (store title トレカデコ — no K-pop wording, anime fans too).
+// Languages = the app's 13 (src/i18n). title, sub, doc = feature[0], short, title in docs/store/1.1.0.json, already reviewed there.
+// hero = who stands in front, by region, same as the store screenshots (scripts/store-shots.ts "cast"): no cross in ar.
 var I18N = {
-  ko: { hl: "ko", title: "포카 꾸미기", sub: "2D 스티커 말고 크림으로 3D 탑꾸. 진짜 크림·진주·큐빅으로 최애 포카를 꾸며요.", play: "Google Play에서 받기", ios: "App Store에서 받기", soon: "iPhone 버전은 곧 나와요", small: "무료 · Android · iPhone", alt: "포카 꾸미기 아이콘", doc: "포카 꾸미기 - 최애 탑꾸 포꾸 3D 데코 | SYDD Studio" },
-  en: { hl: "en", title: "Poca Craft", sub: "Kpop toploader deco for your bias. Pipe real cream, press pearls & gems in 3D.", play: "Get it on Google Play", ios: "Download on the App Store", soon: "iPhone version coming soon", small: "Free · Android · iPhone", alt: "Poca Craft icon", doc: "Poca Craft: Kpop Photocard DIY | SYDD Studio" },
-  pt: { hl: "pt-BR", title: "Poca Craft", sub: "Toploader deco kpop para o seu bias: creme de verdade, pérolas e strass em 3D.", play: "Disponível no Google Play", ios: "Baixar na App Store", soon: "Versão para iPhone em breve", small: "Grátis · Android · iPhone", alt: "Ícone do Poca Craft", doc: "Poca Craft: Decorar Photocard | SYDD Studio" },
-  ja: { hl: "ja", title: "トレカデコ", sub: "シールじゃなく、クリームを絞る。パール・ストーン・パーツで推しのトレカを立体デコ。", play: "Google Play で手に入れよう", ios: "App Store からダウンロード", soon: "iPhone版はまもなく公開", small: "無料 · Android · iPhone", alt: "トレカデコのアイコン", doc: "トレカデコ：推しの硬質ケースデコ3D | SYDD Studio" }
+  ko: { hl: "ko", hero: "hero", title: "포카 꾸미기", sub: "사진만 고르면 시작되는 3D 탑꾸. 짜고, 두르고, 붙이고, 돌려 보고! 재료 250종으로 꾸민 최애 포카를 바인더에 모아요", ios: "App Store에서 받기", play: "Google Play에서 받기", small: "무료 · iPhone · Android", scan: "휴대폰으로 스캔하면 바로 받을 수 있어요", doc: "포카 꾸미기 - 3D 탑꾸 포꾸, 최애 포토카드 만들기 | SYDD Studio" },
+  en: { hl: "en", hero: "hero", title: "Poca Craft", sub: "Kpop photocard & toploader deco in 3D. Pipe cream, add charms, fill your binder", ios: "Download on the App Store", play: "Get it on Google Play", small: "Free · iPhone · Android", scan: "Scan with your phone to install", doc: "Poca Craft: Kpop Photocard DIY | SYDD Studio" },
+  es: { hl: "es-419", hero: "hero-latam", title: "Poca Craft", sub: "Decorar photocards kpop en 3D: crema, tejido y charms. Guárdalas en tu binder", ios: "Descargar en el App Store", play: "Disponible en Google Play", small: "Gratis · iPhone · Android", scan: "Escanea con tu celular para descargarla", doc: "Poca Craft: Decorar Photocard | SYDD Studio" },
+  pt: { hl: "pt-BR", hero: "hero-latam", title: "Poca Craft", sub: "Decorar photocards kpop em 3D: creme, crochê e charms. Colecione no seu binder", ios: "Baixar na App Store", play: "Disponível no Google Play", small: "Grátis · iPhone · Android", scan: "Escaneie com o celular para baixar", doc: "Poca Craft: Decorar Photocard | SYDD Studio" },
+  ja: { hl: "ja", hero: "hero", title: "トレカデコ", sub: "推しの写真1枚で始まる3Dトレカデコ。硬質ケースにクリームを絞って、ニットを着せて、くるっと回して。デコ素材は250種類、完成したらバインダーに集めよう", ios: "App Storeからダウンロード", play: "Google Playで手に入れよう", small: "無料 · iPhone · Android", scan: "スマホで読み取ってダウンロード", doc: "トレカデコ：推しの硬質ケースデコ3D | SYDD Studio" },
+  "zh-Hant": { hl: "zh-TW", hero: "hero", title: "Poca Craft", sub: "裝飾本命的 kpop photocard 小卡：擠奶油膠、繞毛線、貼配件，3D 轉著看，再收進卡冊。250 種素材", ios: "在 App Store 下載", play: "在 Google Play 取得", small: "免費 · iPhone · Android", scan: "用手機掃描即可下載", doc: "Poca Craft: 偶像小卡裝飾 3D DIY | SYDD Studio" },
+  "zh-Hans": { hl: "zh-CN", hero: "hero", title: "Poca Craft", sub: "装饰本命的 kpop photocard 小卡：挤奶油胶、绕毛线、贴配件，3D 转着看，再收进卡册。250 种素材", ios: "在 App Store 下载", play: "在 Google Play 获取", small: "免费 · iPhone · Android", scan: "用手机扫描即可下载", doc: "Poca Craft: 偶像小卡装饰 3D 咕卡 | SYDD Studio" },
+  id: { hl: "id", hero: "hero-sea", title: "Poca Craft", sub: "Dekorasi photocard kpop biasmu dalam 3D: deco toploader, krim, charm & binder PC", ios: "Download di App Store", play: "Tersedia di Google Play", small: "Gratis · iPhone · Android", scan: "Pindai dengan HP untuk mengunduh", doc: "Poca Craft: Dekorasi Photocard | SYDD Studio" },
+  vi: { hl: "vi", hero: "hero-sea", title: "Poca Craft", sub: "Trang trí photocard kpop, card bo góc 3D: bắt kem, mặc áo len, cất vào binder", ios: "Tải về từ App Store", play: "Tải trên Google Play", small: "Miễn phí · iPhone · Android", scan: "Quét bằng điện thoại để tải về", doc: "Poca Craft Trang trí Photocard | SYDD Studio" },
+  th: { hl: "th", hero: "hero-sea", title: "Poca Craft", sub: "แต่งโฟโต้การ์ด kpop บนท็อปโหลดแบบ 3D บีบครีม พันไหมพรม เก็บลงแฟ้มการ์ดเกาหลี", ios: "ดาวน์โหลดจาก App Store", play: "ดาวน์โหลดจาก Google Play", small: "ฟรี · iPhone · Android", scan: "สแกนด้วยมือถือเพื่อดาวน์โหลด", doc: "Poca Craft 3D ตกแต่งโฟโต้การ์ด | SYDD Studio" },
+  ar: { hl: "ar", hero: "hero-gulf", title: "Poca Craft", sub: "تزيين فوتوكارد كيبوب kpop photocard 3D: كريمة وصوف وتشارمز وبايندر لكل كروتك", ios: "تنزيل من App Store", play: "احصل عليه من Google Play", small: "مجاني · iPhone · Android", scan: "امسح الرمز بهاتفك للتنزيل", doc: "Poca Craft: تزيين فوتوكارد 3D | SYDD Studio" },
+  ru: { hl: "ru", hero: "hero", title: "Poca Craft", sub: "Декор kpop фотокарточек биаса в 3D: крем, кружево, шармы. И биндер для фотокарт", ios: "Загрузить в App Store", play: "Скачать в Google Play", small: "Бесплатно · iPhone · Android", scan: "Отсканируй телефоном, чтобы скачать", doc: "Poca Craft: Декор фотокарточек | SYDD Studio" },
+  tr: { hl: "tr", hero: "hero", title: "Poca Craft", sub: "Kpop photocard süsleme 3D: krema sık, örgü giydir, binder'ında fotokart biriktir", ios: "App Store'dan indir", play: "Google Play'den indir", small: "Ücretsiz · iPhone · Android", scan: "İndirmek için telefonunla tara", doc: "Poca Craft: Photocard Süsleme | SYDD Studio" }
 };
-// ?l=ko|en|pt|ja overrides; otherwise the first of navigator.languages that we have. Anything else -> en.
+// ?l= overrides; otherwise the first of navigator.languages that we have. Anything else -> "" (English page).
 function pickLang(search, langs) {
   var m = /[?&]l=([^&#]*)/.exec(search || "");
   if (m && I18N[m[1]]) return m[1];
   for (var i = 0; i < (langs || []).length; i++) {
-    var base = String(langs[i]).toLowerCase().split(/[-_]/)[0];
+    var l = String(langs[i]).toLowerCase(), base = l.split(/[-_]/)[0];
+    if (base === "zh") return !/hant/.test(l) && /hans|-(cn|sg|my)/.test(l) ? "zh-Hans" : "zh-Hant";
     if (I18N[base]) return base;
   }
   return "";
 }
-// MATCHED = the visitor's language is one we have. Only then pass hl= to Play — otherwise a Thai phone
+// MATCHED = the visitor's language is one we have. Only then pass hl= to Play — otherwise a French phone
 // would get Play's whole UI in English; without hl Play keeps the visitor's UI and shows our en listing anyway.
 var LANG = "en", MATCHED = false;
 try { var picked = pickLang(location.search, navigator.languages || [navigator.language]); if (picked) { LANG = picked; MATCHED = true; } } catch (e) {}
@@ -46,9 +53,8 @@ function param(search, k) {
 function storeLinks(search) {
   var s = param(search, "s"), c = param(search, "c");
   var ref = s ? "utm_source=" + s + (c ? "&utm_campaign=" + c : "") : "";
-  // No storefront code: apps.apple.com/app/<id> opens the visitor's own country store (English-page visitors are in many countries).
-  var ios = APPSTORE_ID ? "https://apps.apple.com/app/" + APPSTORE_ID + (s ? "?ct=" + s : "") : "";
-  return { play: PLAY + (MATCHED ? "&hl=" + T.hl : "") + (ref ? "&referrer=" + encodeURIComponent(ref) : ""), ios: ios };
+  // No storefront code: apps.apple.com/app/<id> opens the visitor's own country store.
+  return { play: PLAY + (MATCHED ? "&hl=" + T.hl : "") + (ref ? "&referrer=" + encodeURIComponent(ref) : ""), ios: "https://apps.apple.com/app/" + APPSTORE_ID + (s ? "?ct=" + s : "") };
 }
 function pickStore(ua, touchPoints) {
   if (/Android/i.test(ua)) return "play";
@@ -58,76 +64,97 @@ function pickStore(ua, touchPoints) {
 try {
   var L = storeLinks(location.search);
   var P = pickStore(navigator.userAgent || "", navigator.maxTouchPoints || 0);
-  if (P && L[P]) location.replace(L[P]);
+  if (P) location.replace(L[P]);
 } catch (e) {}
 </script>
 <!-- Crawlers (KakaoTalk, X, Facebook link previews) don't run JS: one bilingual card for everyone. -->
-<meta name="description" content="2D 스티커 말고 크림으로 3D 탑꾸 · Kpop photocard deco in 3D — pipe real cream, press pearls &amp; gems. Free.">
+<meta name="description" content="사진만 고르면 시작되는 3D 탑꾸 · Kpop photocard &amp; toploader deco in 3D. Pipe cream, add charms, fill your binder. Free.">
 <meta property="og:title" content="포카 꾸미기 · Poca Craft">
-<meta property="og:description" content="크림·진주·큐빅으로 최애 포카 3D 탑꾸 · Kpop toploader deco for your bias. Free.">
+<meta property="og:description" content="짜고, 붙이고, 돌려 보는 3D 탑꾸 · Frost it, wrap it, spin it in 3D. Free.">
 <meta property="og:url" content="https://syddstudio.com/poca/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://syddstudio.com/img/apps/pocacraft-og.jpg">
+<meta property="og:image" content="https://syddstudio.com/img/poca/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
-@font-face { font-family:"Geist"; src:url("/fonts/Geist-Variable.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
 * { box-sizing:border-box; }
-/* Palette = app tokens (pocacraft index.html :root) */
-body { margin:0; min-height:100vh; background:linear-gradient(180deg,#FBF3F5 0%,#F7DCE6 100%); color:#2F2529; font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
-a { color:#B83A6C; text-decoration:none; }
-.wrap { max-width:440px; margin:0 auto; padding:48px 18px 40px; text-align:center; }
-.icon { width:120px; height:120px; border-radius:27px; box-shadow:0 10px 32px rgba(184,58,108,0.22); }
-h1 { font-size:1.7rem; font-weight:700; line-height:1.3; margin:22px 0 8px; letter-spacing:-0.01em; }
-.sub { color:#6E6168; margin:0 auto; max-width:360px; }
-:lang(ko) .sub { word-break:keep-all; }
-/* ja — Apple SD Gothic Neo가 앞이면 가나가 한국 글꼴 모양으로 나온다(앱 index.html과 같은 함정) */
-:lang(ja) body { font-family:"Geist",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; } /* ko만 — 띄어쓰기 없는 언어(ja·zh)를 더하면 keep-all이면 줄이 안 바뀐다 */
-:lang(ja) .sub { word-break:auto-phrase; } /* 구절 단위 줄바꿈(Chrome) — 없으면 «スト/ーン»처럼 낱말 중간에서 끊겼다 */
-.hero { display:block; width:100%; height:auto; max-width:440px; margin:28px auto 0; border-radius:20px; box-shadow:0 12px 40px rgba(184,58,108,0.16); }
-.btns { display:flex; flex-direction:column; gap:12px; margin:28px 0 0; }
-.cta { display:block; padding:14px 20px; border-radius:999px; background:#E0588C; color:#fff; font-weight:600; }
-.cta.alt { background:#fff; color:#B83A6C; border:1.5px solid #E0588C; }
+/* System fonts only: nothing to download (2027-01-01). lang= on <html> picks the right CJK face. */
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+:lang(ko) { word-break:keep-all; } /* ko only: with keep-all, languages without spaces (ja, zh) never wrap */
+:lang(ja) .sub { word-break:auto-phrase; }
+a { text-decoration:none; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px 48px; }
+.top { display:grid; align-items:center; text-align:center; }
+.btns { display:flex; flex-direction:column; gap:12px; max-width:400px; margin:28px auto 0; }
+.cta { display:block; padding:14px 22px; border-radius:999px; font-weight:600; white-space:nowrap; }
 .cta:hover { opacity:0.9; }
-.soon { color:#6E6168; font-size:0.9rem; margin:2px 0 0; }
-.small { color:#6E6168; font-size:0.82rem; margin-top:36px; }
-.small a { color:#6E6168; text-decoration:underline; }
-[hidden] { display:none !important; }
+.small { font-size:0.85rem; margin:16px 0 0; }
+.qr { display:none; }
+.shots { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(200px,1fr); gap:14px; margin-top:44px; padding-bottom:12px; overflow-x:auto; scroll-snap-type:x proximity; }
+.shots img { display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:18px; scroll-snap-align:start; }
+footer { text-align:center; font-size:0.85rem; margin-top:36px; }
+@media (min-width:820px) {
+  .top { grid-template-columns:5fr 6fr; gap:48px; text-align:start; }
+  .btns { flex-direction:row; margin-inline:0; max-width:none; flex-wrap:wrap; }
+}
+@media (min-width:820px) and (hover:hover) and (pointer:fine) {
+  .qr { display:flex; align-items:center; gap:16px; margin-top:28px; font-size:0.9rem; }
+  .qr svg { width:104px; height:104px; flex:none; border-radius:10px; border:6px solid #fff; background:#fff; }
+}
+/* Palette = app tokens (pocacraft index.html :root) */
+body { min-height:100vh; background:linear-gradient(180deg,#FBF3F5 0%,#F7DCE6 100%); color:#2F2529; }
+.wrap { padding-top:36px; }
+.icon { display:block; width:88px; height:88px; border-radius:20px; margin:0 auto; box-shadow:0 8px 24px rgba(184,58,108,0.25); }
+h1 { font-size:1.8rem; font-weight:800; line-height:1.3; margin:16px 0 8px; letter-spacing:-0.01em; }
+.sub { color:#6E6168; margin:0 auto; max-width:440px; }
+.hero { display:block; width:100%; max-width:480px; height:auto; margin:0 auto 20px; filter:drop-shadow(0 14px 26px rgba(184,58,108,0.2)); }
+.cta { background:#C93F75; color:#fff; }
+.cta.alt { background:#fff; color:#B83A6C; box-shadow:inset 0 0 0 1.5px #E0588C; }
+.small, .qr, footer, footer a { color:#6E6168; }
+footer a { text-decoration:underline; }
+.shots img { background:#fff; }
+@media (min-width:820px) {
+  .wrap { padding-top:56px; }
+  .hero { order:2; max-width:none; margin:0; }
+  .icon { margin:0; }
+  h1 { font-size:2.3rem; }
+  .sub { margin:0; font-size:1.08rem; }
+  .shots { max-width:860px; margin-inline:auto; gap:20px; }
+}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <img class="icon" id="icon" src="/img/apps/pocacraft.png" alt="포카 꾸미기 아이콘" width="120" height="120">
-  <h1 id="t">포카 꾸미기</h1>
-  <p class="sub" id="sub">2D 스티커 말고 크림으로 3D 탑꾸. 진짜 크림·진주·큐빅으로 최애 포카를 꾸며요.</p>
-  <img class="hero" src="/img/apps/pocacraft-hero.jpg" alt="" width="880" height="810">
-  <div class="btns">
-    <a class="cta" id="play" href="https://play.google.com/store/apps/details?id=com.syddstudio.casual.pocacraft" rel="noopener">Google Play에서 받기</a>
-    <a class="cta alt" id="ios" href="https://apps.apple.com/app/id6817077446" rel="noopener">App Store에서 받기</a>
-    <p class="soon" id="soon" hidden>iPhone 버전은 곧 나와요</p>
+  <div class="top">
+    <img class="hero" id="hero" alt="" width="820" height="743">
+    <div class="copy">
+      <img class="icon" src="/img/apps/pocacraft.png?v=2" alt="" width="88" height="88">
+      <h1 id="t-title">포카 꾸미기</h1>
+      <p class="sub" id="t-sub">사진만 고르면 시작되는 3D 탑꾸. 짜고, 두르고, 붙이고, 돌려 보고! 재료 250종으로 꾸민 최애 포카를 바인더에 모아요</p>
+      <div class="btns">
+        <a class="cta" id="play" href="https://play.google.com/store/apps/details?id=com.syddstudio.casual.pocacraft" rel="noopener"><span id="t-play">Google Play에서 받기</span></a>
+        <a class="cta alt" id="ios" href="https://apps.apple.com/app/id6817077446" rel="noopener"><span id="t-ios">App Store에서 받기</span></a>
+      </div>
+      <p class="small" id="t-small">무료 · iPhone · Android</p>
+      <div class="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h33v33H0z"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1z"/></svg><span id="t-scan">휴대폰으로 스캔하면 바로 받을 수 있어요</span></div>
+    </div>
   </div>
-  <p class="small" id="small">무료 · Android · iPhone<br><a href="/">SYDD Studio</a></p>
+  <div class="shots" id="shots"></div>
+  <footer><a href="/">SYDD Studio</a></footer>
 </main>
 <script>
 try {
-  var L2 = storeLinks(location.search);
-  document.getElementById("play").href = L2.play;
-  if (L2.ios) {
-    document.getElementById("ios").href = L2.ios;
-    document.getElementById("ios").hidden = false;
-    document.getElementById("soon").hidden = true;
-  }
+  document.getElementById("ios").href = L.ios;
+  document.getElementById("play").href = L.play;
   document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.title = T.doc;
-  document.getElementById("t").textContent = T.title;
-  document.getElementById("sub").textContent = T.sub;
-  document.getElementById("play").textContent = T.play;
-  document.getElementById("ios").textContent = T.ios;
-  document.getElementById("soon").textContent = T.soon;
-  document.getElementById("small").firstChild.nodeValue = T.small;
-  document.getElementById("icon").alt = T.alt;
+  ["title", "sub", "ios", "play", "small", "scan"].forEach(function (k) { document.getElementById("t-" + k).textContent = T[k]; });
+  document.getElementById("hero").src = "/img/poca/" + T.hero + ".webp";
+  // Store screenshots in the visitor's language (docs/design/store/play/<lang>).
+  document.getElementById("shots").innerHTML = [1, 2, 3].map(function (n) { return '<img src="/img/poca/' + LANG + "-" + n + '.webp" alt="" width="460" height="818" loading="lazy">'; }).join("");
 } catch (e) {}
 </script>
 </body>

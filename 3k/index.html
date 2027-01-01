@@ -7,17 +7,21 @@
 <meta name="robots" content="noindex">
 <script>
 // One-link for profiles (Instagram, YouTube): Android -> Play, iPhone/iPad -> App Store, else stay on this page.
-// ?s=<source> carries the channel into Play install referrer and App Store ct. No cookies, no trackers.
+// ?s=<source> carries the channel into Play install referrer and App Store ct (the QR below sends s=qr). No cookies, no trackers.
 var PLAY = "https://play.google.com/store/apps/details?id=com.syddstudio.threerealms";
 var APPSTORE_ID = "id6816171615";
-// Copy per language. Non-Korean versions never lead with Korean generals (marketing BANK §2: 한국 장수는 ko에서만 앞세운다).
+// Languages = the game's RELEASED_LOCALES (lib/i18n/core.ts). sub = the Play short description in docs/design/store/copy.json.
+// Non-Korean versions never lead with Korean generals (marketing BANK §2: 한국 장수는 ko에서만 앞세운다).
+// cc "" = no storefront code, so the link opens the visitor's own country store: en readers are everywhere, and zh-Hans
+// readers are on HK, SG, MY... stores (the game is not sold in mainland China).
 var I18N = {
-  ko: { cc: "kr", hl: "ko", title: "삼국천하", sub: "한중일 대전략 · 이순신 vs 조조 vs 노부나가", ios: "App Store에서 받기", play: "Google Play에서 받기", small: "무료 · iPhone · Android", alt: "삼국천하 아이콘", doc: "삼국천하 - 한중일 대전략 | SYDD Studio" },
-  ja: { cc: "jp", hl: "ja", title: "三国天下", sub: "日中韓の武将が集う大戦略 · 曹操 vs 織田信長", ios: "App Storeでダウンロード", play: "Google Playで入手", small: "無料 · iPhone · Android", alt: "三国天下 アイコン", doc: "三国天下 - 日中韓の大戦略 | SYDD Studio" },
-  "zh-Hant": { cc: "tw", hl: "zh-TW", title: "三國天下", sub: "中日韓名將爭霸大戰略 · 曹操 vs 織田信長", ios: "在 App Store 下載", play: "在 Google Play 取得", small: "免費 · iPhone · Android", alt: "三國天下 圖示", doc: "三國天下 - 中日韓大戰略 | SYDD Studio" },
-  en: { cc: "us", hl: "en", title: "Three Realms Heroes Collide", sub: "Cao Cao vs Oda Nobunaga · Free strategy game", ios: "Download on the App Store", play: "Get it on Google Play", small: "Free · iPhone · Android", alt: "Three Realms Heroes Collide icon", doc: "Three Realms Heroes Collide | SYDD Studio" }
+  ko: { cc: "kr", hl: "ko", title: "삼국천하", sub: "삼국지에 우리나라도 나온다면? 광개토대왕·이순신이 조조·노부나가와 한 지도에서 천하를 다툽니다.", ios: "App Store에서 받기", play: "Google Play에서 받기", small: "무료 · iPhone · Android", scan: "휴대폰으로 스캔하면 바로 받을 수 있어요", doc: "삼국천하 - 한중일 대전략 | SYDD Studio" },
+  ja: { cc: "jp", hl: "ja", title: "三国天下", sub: "もし信長が三国志の時代にいたら？ 曹操と信長、乱世の覇王が一つの地図で天下を争う。", ios: "App Storeでダウンロード", play: "Google Playで入手", small: "無料 · iPhone · Android", scan: "スマホで読み取ってダウンロード", doc: "三国天下 - 日中韓の大戦略 | SYDD Studio" },
+  "zh-Hant": { cc: "tw", hl: "zh-TW", title: "三國天下", sub: "如果織田信長來到三國時代？曹操與信長，亂世梟雄在同一張地圖上爭奪天下。", ios: "在 App Store 下載", play: "在 Google Play 取得", small: "免費 · iPhone · Android", scan: "用手機掃描即可下載", doc: "三國天下 - 中日韓大戰略 | SYDD Studio" },
+  "zh-Hans": { cc: "", hl: "zh-CN", title: "三国天下", sub: "如果织田信长来到三国时代？曹操与信长，乱世枭雄在同一张地图上争夺天下。", ios: "在 App Store 下载", play: "在 Google Play 获取", small: "免费 · iPhone · Android", scan: "用手机扫描即可下载", doc: "三国天下 - 中日韩大战略 | SYDD Studio" },
+  en: { cc: "", hl: "en", title: "Three Realms: Heroes Collide", sub: "What if the samurai of Sengoku Japan met the warlords of the Three Kingdoms?", ios: "Download on the App Store", play: "Get it on Google Play", small: "Free · iPhone · Android", scan: "Scan with your phone to install", doc: "Three Realms: Heroes Collide | SYDD Studio" }
 };
-// ?l=ja|zh-Hant|en|ko overrides; otherwise navigator.languages. Simplified Chinese and everything else -> en.
+// ?l=ko|ja|zh-Hant|zh-Hans|en overrides; otherwise navigator.languages. Same Chinese split as the game. Everything else -> en.
 function pickLang(search, langs) {
   var m = /[?&]l=([^&#]*)/.exec(search || "");
   if (m && I18N[m[1]]) return m[1];
@@ -25,7 +29,7 @@ function pickLang(search, langs) {
     var l = String(langs[i]).toLowerCase();
     if (l.indexOf("ko") === 0) return "ko";
     if (l.indexOf("ja") === 0) return "ja";
-    if (l.indexOf("zh") === 0) return /hans|cn|sg/.test(l) ? "en" : "zh-Hant";
+    if (l.indexOf("zh") === 0) return !/hant/.test(l) && /hans|-(cn|sg|my)/.test(l) ? "zh-Hans" : "zh-Hant";
     if (l.indexOf("en") === 0) return "en";
   }
   return "en";
@@ -34,7 +38,7 @@ var LANG = "ko";
 try { LANG = pickLang(location.search, navigator.languages || [navigator.language]); } catch (e) {}
 var T = I18N[LANG];
 function storeLinks(search) {
-  var APPSTORE = "https://apps.apple.com/" + T.cc + "/app/" + APPSTORE_ID;
+  var APPSTORE = "https://apps.apple.com/" + (T.cc ? T.cc + "/" : "") + "app/" + APPSTORE_ID;
   var m = /[?&]s=([^&#]*)/.exec(search || "");
   var s = m ? m[1].toLowerCase() : "";
   if (!/^[a-z0-9_-]{1,32}$/.test(s)) s = "";
@@ -54,55 +58,90 @@ try {
   if (P) location.replace(L[P]);
 } catch (e) {}
 </script>
-<meta name="description" content="이순신 vs 조조 vs 노부나가. 한중일 영웅이 한 지도에서 천하를 다투는 턴제 전략 게임. 무료.">
+<!-- Link-preview crawlers don't run JS: this Korean card is what they show. -->
+<meta name="description" content="삼국지에 우리나라도 나온다면? 광개토대왕·이순신이 조조·노부나가와 한 지도에서 천하를 다툽니다. 무료.">
 <meta property="og:title" content="삼국천하 - 한중일 대전략">
 <meta property="og:description" content="이순신 vs 조조 vs 노부나가. 무료.">
 <meta property="og:url" content="https://syddstudio.com/3k/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://syddstudio.com/img/apps/three-realms.jpg">
-<link rel="icon" type="image/png" href="../img/favicon.png">
+<meta property="og:image" content="https://syddstudio.com/img/3k/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
-@font-face { font-family:"Geist"; src:url("../fonts/Geist-Variable.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
-@font-face { font-family:"Galmuri11"; src:url("../fonts/Galmuri11.woff2") format("woff2"); font-display:swap; }
 * { box-sizing:border-box; }
-body { margin:0; background:#080d19; color:#eef0f6; font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
-a { color:#f6c445; text-decoration:none; }
-.wrap { max-width:420px; margin:0 auto; padding:56px 16px 40px; text-align:center; }
-.icon { width:128px; height:128px; border-radius:28px; box-shadow:0 10px 40px rgba(0,0,0,0.5); }
-h1 { font-family:"Galmuri11","Geist",sans-serif; font-weight:400; font-size:1.5rem; line-height:1.4; margin:24px 0 6px; }
-.sub { color:#9aa2b8; margin:0; }
-.btns { display:flex; flex-direction:column; gap:12px; margin:32px 0 0; }
-.cta { display:block; padding:14px 20px; border-radius:999px; background:#f6c445; color:#17120a; font-weight:600; }
-.cta.alt { background:transparent; color:#eef0f6; border:1px solid rgba(255,255,255,0.18); }
+/* System fonts only: nothing to download (2027-01-01). lang= on <html> picks the right CJK face. */
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+:lang(ko) { word-break:keep-all; } /* ko only: with keep-all, languages without spaces (ja, zh) never wrap */
+:lang(ja) .sub { word-break:auto-phrase; }
+a { text-decoration:none; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px 48px; }
+.top { display:grid; align-items:center; text-align:center; }
+.btns { display:flex; flex-direction:column; gap:12px; max-width:400px; margin:28px auto 0; }
+.cta { display:block; padding:14px 22px; border-radius:999px; font-weight:600; white-space:nowrap; }
 .cta:hover { opacity:0.9; }
-.small { color:#5d6478; font-size:0.82rem; margin-top:40px; }
-.small a { color:#9aa2b8; }
+.small { font-size:0.85rem; margin:16px 0 0; }
+.qr { display:none; }
+.shots { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(200px,1fr); gap:14px; margin-top:44px; padding-bottom:12px; overflow-x:auto; scroll-snap-type:x proximity; }
+.shots img { display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:18px; scroll-snap-align:start; }
+footer { text-align:center; font-size:0.85rem; margin-top:36px; }
+@media (min-width:820px) {
+  .top { grid-template-columns:1fr 1fr; gap:48px; text-align:start; }
+  .btns { flex-direction:row; margin-inline:0; max-width:none; flex-wrap:wrap; }
+}
+@media (min-width:820px) and (hover:hover) and (pointer:fine) {
+  .qr { display:flex; align-items:center; gap:16px; margin-top:28px; font-size:0.9rem; }
+  .qr svg { width:104px; height:104px; flex:none; border-radius:10px; border:6px solid #fff; background:#fff; }
+}
+body { background:#0b0907; color:#f4eee2; }
+.hero { display:block; width:calc(100% + 40px); max-width:560px; height:auto; margin:0 auto -84px; margin-inline:max(-20px, calc(50% - 280px)); -webkit-mask-image:linear-gradient(#000 62%,transparent 97%); mask-image:linear-gradient(#000 62%,transparent 97%); }
+.copy { position:relative; }
+.logo { display:block; width:min(300px,78vw); height:auto; margin:0 auto; filter:drop-shadow(0 4px 14px rgba(0,0,0,0.7)); }
+h1 { font-size:1.5rem; font-weight:700; line-height:1.35; margin:14px 0 6px; }
+.sub { color:#c9bda6; margin:0 auto; max-width:460px; }
+.cta { background:#e9b949; color:#1b1306; }
+.cta.alt { background:transparent; color:#f4eee2; box-shadow:inset 0 0 0 1px rgba(244,238,226,0.32); }
+.small, .qr, footer { color:#a3967f; }
+footer a { color:#c9bda6; }
+.shots img { background:#161210; }
+@media (min-width:820px) {
+  .hero { order:2; width:100%; max-width:none; margin:0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 64%,transparent 98%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 64%,transparent 98%); mask-composite:intersect; }
+  .copy { padding:48px 0 16px; }
+  .logo { width:340px; margin:0; }
+  h1 { font-size:1.9rem; }
+  .sub { margin:0; font-size:1.08rem; }
+}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <img class="icon" id="icon" src="../img/apps/three-realms.jpg" alt="삼국천하 아이콘" width="128" height="128">
-  <h1 id="t">삼국천하</h1>
-  <p class="sub" id="sub">한중일 대전략 · 이순신 vs 조조 vs 노부나가</p>
-  <div class="btns">
-    <a class="cta" id="ios" href="https://apps.apple.com/kr/app/id6816171615" rel="noopener">App Store에서 받기</a>
-    <a class="cta alt" id="play" href="https://play.google.com/store/apps/details?id=com.syddstudio.threerealms" rel="noopener">Google Play에서 받기</a>
+  <div class="top">
+    <img class="hero" src="/img/3k/hero.webp" alt="" width="860" height="877">
+    <div class="copy">
+      <img class="logo" src="/img/3k/logo.webp" alt="三國天下" width="520" height="168">
+      <h1 id="t-title">삼국천하</h1>
+      <p class="sub" id="t-sub">삼국지에 우리나라도 나온다면? 광개토대왕·이순신이 조조·노부나가와 한 지도에서 천하를 다툽니다.</p>
+      <div class="btns">
+        <a class="cta" id="ios" href="https://apps.apple.com/kr/app/id6816171615" rel="noopener"><span id="t-ios">App Store에서 받기</span></a>
+        <a class="cta alt" id="play" href="https://play.google.com/store/apps/details?id=com.syddstudio.threerealms" rel="noopener"><span id="t-play">Google Play에서 받기</span></a>
+      </div>
+      <p class="small" id="t-small">무료 · iPhone · Android</p>
+      <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M0 0h29v29H0z"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM26 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1z"/></svg><span id="t-scan">휴대폰으로 스캔하면 바로 받을 수 있어요</span></div>
+    </div>
   </div>
-  <p class="small" id="small">무료 · iPhone · Android<br><a href="/">SYDD Studio</a></p>
+  <div class="shots" id="shots"></div>
+  <footer><a href="/">SYDD Studio</a></footer>
 </main>
 <script>
 try {
-  var L2 = storeLinks(location.search);
-  document.getElementById("ios").href = L2.ios;
-  document.getElementById("play").href = L2.play;
-  document.documentElement.lang = T === I18N.en ? "en" : LANG === "zh-Hant" ? "zh-Hant" : LANG;
+  document.getElementById("ios").href = L.ios;
+  document.getElementById("play").href = L.play;
+  document.documentElement.lang = LANG;
   document.title = T.doc;
-  document.getElementById("t").textContent = T.title;
-  document.getElementById("sub").textContent = T.sub;
-  document.getElementById("ios").textContent = T.ios;
-  document.getElementById("play").textContent = T.play;
-  document.getElementById("small").firstChild.nodeValue = T.small;
-  document.getElementById("icon").alt = T.alt;
+  ["title", "sub", "ios", "play", "small", "scan"].forEach(function (k) { document.getElementById("t-" + k).textContent = T[k]; });
+  // Store screenshots in the visitor's language (docs/design/store/play/<lang>).
+  document.getElementById("shots").innerHTML = [1, 2, 3, 4].map(function (n) { return '<img src="/img/3k/' + LANG + "-" + n + '.webp" alt="" width="460" height="818" loading="lazy">'; }).join("");
 } catch (e) {}
 </script>
 </body>
