@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Shorts &amp; Reels — 쇼츠·릴스만 콕 집어 차단하는 안드로이드 앱</title>
-<meta name="description" content="유튜브 쇼츠, 인스타 릴스, 틱톡, 네이버 홈피드·클립, 카카오톡 숏폼만 차단하고 앱의 나머지 기능은 그대로. 무료, 차단 무제한. SYDD Studio의 안드로이드 앱.">
+<title>Block Shorts &amp; Reels — blocks the short-form feed, not the whole app</title>
+<meta name="description" content="Blocks YouTube Shorts, Instagram Reels, TikTok and other short-form feeds while the rest of each app keeps working. Free, unlimited blocking. An Android app by SYDD Studio.">
 <link rel="canonical" href="https://syddstudio.com/apps/block-shorts-reels/">
-<meta property="og:title" content="Block Shorts &amp; Reels — 쇼츠·릴스만 콕 집어 차단">
-<meta property="og:description" content="앱 전체가 아니라 숏폼 피드만 차단합니다. 무료, 차단 무제한.">
+<meta property="og:title" content="Block Shorts &amp; Reels — blocks the feed, not the app">
+<meta property="og:description" content="Blocks only the short-form feed, not the whole app. Free, unlimited blocking.">
 <meta property="og:url" content="https://syddstudio.com/apps/block-shorts-reels/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://syddstudio.com/img/apps/block-shorts-reels.png">
@@ -28,7 +28,7 @@
 <style>
 @font-face { font-family:"Geist"; src:url("../../fonts/Geist-Variable.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
 @font-face { font-family:"Galmuri11"; src:url("../../fonts/Galmuri11.woff2") format("woff2"); font-display:swap; }
-body { margin:0; background:#080d19; color:#eef0f6; font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
+body { margin:0; background:#080d19; color:#eef0f6; font-family:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
 * { box-sizing:border-box; }
 a { color:#f6c445; text-decoration:none; }
 a:hover { color:#ffd35e; }
@@ -56,59 +56,60 @@ th { color:#9aa2b8; font-weight:500; }
   </nav>
 
   <header style="padding:44px 0 8px;">
-    <img src="../../img/apps/block-shorts-reels.png" alt="Block Shorts &amp; Reels 앱 아이콘" style="width:64px; height:64px; border-radius:14px;">
-    <h1 style="font-size:clamp(1.5rem,4vw,2.1rem); margin:20px 0 0;">앱 전체 말고,<br><span style="color:#f6c445;">숏폼만</span> 차단합니다.</h1>
+    <img src="../../img/apps/block-shorts-reels.png" alt="Block Shorts &amp; Reels app icon" style="width:64px; height:64px; border-radius:14px;">
+    <h1 style="font-size:clamp(1.5rem,4vw,2.1rem); margin:20px 0 0;">Block the <span style="color:#f6c445;">short-form feed</span>,<br>not the whole app.</h1>
     <p class="muted" style="font-size:1.05rem; max-width:52ch; margin:18px 0 0;">
-      유튜브를 통째로 막으면 공부 영상도 못 봅니다. Block Shorts &amp; Reels는
-      도파민을 자극하는 숏폼 피드만 차단하고, 앱의 나머지 기능은 그대로 둡니다.
+      Block all of YouTube and you lose the study videos too. Block Shorts &amp; Reels
+      blocks only the dopamine-driven short-form feeds and leaves the rest of each app alone.
     </p>
     <div style="margin:28px 0 8px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.syddstudio.blockshorts&amp;referrer=utm_source%3Dsyddstudio" rel="noopener">Google Play에서 받기</a>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.syddstudio.blockshorts&amp;referrer=utm_source%3Dsyddstudio" rel="noopener">Get it on Google Play</a>
       <span class="pill">Android</span>
-      <span class="small">무료 · 차단 무제한</span>
+      <span class="small">Free · Unlimited blocking</span>
     </div>
   </header>
 
-  <h2>차단 대상</h2>
+  <h2>What gets blocked</h2>
   <div class="card">
     <table>
-      <tr><th>유튜브</th><td>쇼츠 (일반 영상·검색·구독은 그대로)</td></tr>
-      <tr><th>인스타그램</th><td>릴스 (피드·DM·스토리는 그대로)</td></tr>
-      <tr><th>틱톡</th><td>앱 전체</td></tr>
-      <tr><th>네이버</th><td>홈피드 · 클립</td></tr>
-      <tr><th>카카오톡</th><td>숏폼</td></tr>
-      <tr><th>그 외</th><td>직접 고른 앱은 통째로 차단 가능</td></tr>
+      <tr><th>YouTube</th><td>Shorts (regular videos, search and subscriptions still work)</td></tr>
+      <tr><th>Instagram</th><td>Reels (feed, DMs and stories still work)</td></tr>
+      <tr><th>TikTok</th><td>The entire app</td></tr>
+      <tr><th>NAVER</th><td>Home Feed &amp; Clip</td></tr>
+      <tr><th>KakaoTalk</th><td>ShortForm</td></tr>
+      <tr><th>Anything else</th><td>Any app you pick can be blocked entirely</td></tr>
     </table>
-    <p class="small" style="margin:12px 0 0;">플랫폼별로 개별 켜고 끌 수 있습니다. 네이버 클립·카카오톡 숏폼까지 막는 숏폼 차단 앱은 아직 흔치 않습니다.</p>
+    <p class="small" style="margin:12px 0 0;">Turn each platform on or off individually. Few short-form blockers also cover NAVER Clip and KakaoTalk ShortForm.</p>
   </div>
 
-  <h2>작동 방식 — 그리고 정직한 한계</h2>
+  <h2>How it works, and where it falls short</h2>
   <p class="muted">
-    안드로이드 접근성 서비스로 "지금 화면이 숏폼인지"만 기기 안에서 실시간 판단합니다.
-    화면 내용을 저장하거나 외부로 보내지 않고, 개인정보를 수집하지 않습니다.
-    설치 후 권한 허용 2단계면 설정이 끝납니다.
+    The Android accessibility service checks one thing, in real time and on your device: whether the
+    current screen is short-form video. Screen content is never stored or sent anywhere, and no
+    personal data is collected. Two permissions after installing and you're done.
   </p>
   <p class="muted">
-    한계도 있습니다. 일부 경로(홈 제스처로 진입한 PIP 화면 등)는 완전히 막지 못할 수
-    있고, 각 앱이 업데이트되면 탐지가 잠깐 깨질 수 있습니다. 그때는 저희가 앱을
-    업데이트해 따라잡습니다. 차단을 잠깐 풀려면 '5분 허용'을 쓸 수 있는데, 광고를 끝까지
-    봐야 풀립니다. 수익 장치이기 전에 <em>귀찮으라고</em> 넣은 마찰 장치입니다.
+    It has limits. Some routes, such as a picture-in-picture window opened with the home gesture,
+    can't be blocked completely, and detection can break for a while when one of these apps updates.
+    When that happens we update ours to catch up. "Allow 5 min" gives you a short pass, but only
+    after you watch an ad to the end. It earns us something, but first of all it is there to be
+    <em>annoying</em>.
   </p>
 
-  <h2>왜 의지력이 아니라 차단인가</h2>
+  <h2>Why blocking, not willpower</h2>
   <p class="muted">
-    숏폼은 한 번 열면 평균 21분이 지나간다는 조사도 있습니다. 자동재생과 무한 스크롤은
-    "그만 볼까"라는 판단 자체가 생기지 않게 설계돼 있습니다. 그 판을 매번 의지로
-    이기려 들기보다, 구조를 바꾸는 쪽이 오래갑니다.
+    One survey found that opening a short-form feed costs 21 minutes on average. Autoplay and infinite
+    scroll are designed so the thought "maybe I should stop" never comes up. Changing the setup lasts
+    longer than trying to win that fight with willpower every time.
   </p>
 
   <div style="margin:40px 0 20px;">
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.syddstudio.blockshorts&amp;referrer=utm_source%3Dsyddstudio" rel="noopener">Google Play에서 받기</a>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.syddstudio.blockshorts&amp;referrer=utm_source%3Dsyddstudio" rel="noopener">Get it on Google Play</a>
   </div>
 
   <footer style="margin-top:60px; border-top:1px solid rgba(255,255,255,0.08); padding:32px 0 48px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;">
     <span class="small">© 2026 SYDD Studio</span>
-    <span><a href="https://privacy.syddstudio.com/apps/block-shorts-reels/" class="small" style="color:#9aa2b8;">개인정보처리방침</a> · <a href="mailto:support@syddstudio.com" class="small" style="color:#9aa2b8;">support@syddstudio.com</a></span>
+    <span><a href="https://privacy.syddstudio.com/apps/block-shorts-reels/" class="small" style="color:#9aa2b8;">Privacy Policy</a> · <a href="mailto:support@syddstudio.com" class="small" style="color:#9aa2b8;">support@syddstudio.com</a></span>
   </footer>
 </div>
 </body>
